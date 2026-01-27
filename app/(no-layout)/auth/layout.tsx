@@ -40,7 +40,7 @@ export default function RootLayout({
           fontSans.variable,
         )}
       >
-        <main className=" h-screen w-full pt-16 px-6 flex-grow bg-default-100">
+        <main className="bg-gradient-to-t bg-stripe-gradient-primary from-background to-primary-100 h-screen w-full pt-16 px-6 flex-grow bg-default-100">
           {children}
         </main>
       </body>
