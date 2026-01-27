@@ -11,6 +11,7 @@ const PostCard = ({
   userId = -1,
   title = "Title Place Holder",
   content = "Content Place Holder",
+  isLoading = false,
 }) => {
   const [isFollowed, setIsFollowed] = React.useState(false);
   const [isLiked, setIsLiked] = React.useState(false);
@@ -21,9 +22,24 @@ const PostCard = ({
   }, [userId]);
 
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+
+
+  if (isLoading) {
+    return (
+      <Card className="max-w-[640px] animate-pulse">
+        <div className="p-4 flex flex-col gap-2">
+          <div className="h-4 bg-default-300 rounded w-1/2 mb-2"></div>
+          <div className="h-4 bg-default-300 rounded w-1/3 mb-2"></div>
+          <div className="h-4 bg-default-300 rounded w-full mb-2"></div>
+          <div className="h-4 bg-default-300 rounded w-1/2 mb-2"></div>
+          <div className="h-4 bg-default-300 rounded w-3/4 mb-2"></div>
+          <div className="h-4 bg-default-300 rounded w-1/3 mb-2"></div>
+        </div>
+      </Card>)
+  }
   return (
     <>
-      <Card className="max-w-[640px] "  isHoverable>
+      <Card className="max-w-[640px] " isHoverable>
         <CardHeader className="justify-between">
           <div className="flex gap-2">
             <Avatar
@@ -69,7 +85,7 @@ const PostCard = ({
             <>
               <ModalHeader className="flex flex-col gap-1">{title}</ModalHeader>
               <ModalBody>
-                <CommentSection/>
+                <CommentSection />
               </ModalBody>
               <ModalFooter>
                 <Button color="default" variant="light" onPress={onClose}>

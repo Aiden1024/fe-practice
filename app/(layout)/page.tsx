@@ -3,6 +3,7 @@ import PostCard from "@/UI/Posts/PostCard";
 import SearchInput from "@/UI/SearchInput";
 import { useFetch } from "@/hooks/useFetch"; // 导入我们创建的 hook
 import { getPosts } from "@/api-utils/services/posts";
+import { Button } from "@heroui/button";
 // 定义 Post 数据类型
 interface Post {
   id: number;
@@ -30,9 +31,13 @@ export default function Home() {
   if (loading) {
     return (
       <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
-        <SearchInput  />
-        <div className="w-full flex justify-center items-center h-64">
-          <div className="text-lg text-gray-500">加载中...</div>
+
+        <div className="w-full columns-2 md:columns-3 lg:columns-4 *:mb-4">
+          {/* TODO: Add search/pagination functionality */}
+          {posts.slice(0, 8).map(() => ( // 只显示前20个
+            <PostCard isLoading
+            />
+          ))}
         </div>
       </section>
     );
@@ -42,15 +47,14 @@ export default function Home() {
   if (error) {
     return (
       <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
-        <SearchInput/>
         <div className="w-full flex flex-col items-center justify-center h-64">
           <div className="text-lg text-red-500">错误: {error.message}</div>
-          <button 
-            onClick={() => refetch()}
+          <Button
+            onPress={() => refetch()}
             className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
           >
             重新加载
-          </button>
+          </Button>
         </div>
       </section>
     );
@@ -59,13 +63,14 @@ export default function Home() {
   return (
     <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
       <SearchInput />
-      
+
       {(!posts || posts.length === 0) ? (
         <div className="w-full flex justify-center items-center h-64">
           <div className="text-lg text-gray-500">暂无数据</div>
         </div>
       ) : (
         <div className="w-full columns-2 md:columns-3 lg:columns-4 *:mb-4">
+          {/* TODO: Add search/pagination functionality */}
           {posts.slice(0, 20).map((post) => ( // 只显示前20个
             <PostCard
               key={post.id}
