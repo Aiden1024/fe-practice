@@ -9,8 +9,8 @@ import { useDisclosure } from '@heroui/modal';
 import CommentSection from './Comment/CommentSection';
 const PostCard = ({
   userId = -1,
-  title = "titletitletitle",
-  content = "contentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontent",
+  title = "Title Place Holder",
+  content = "Content Place Holder",
 }) => {
   const [isFollowed, setIsFollowed] = React.useState(false);
   const [isLiked, setIsLiked] = React.useState(false);
@@ -23,16 +23,18 @@ const PostCard = ({
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   return (
     <>
-      <Card className="max-w-[340px]">
+      <Card className="max-w-[640px] "  isHoverable>
         <CardHeader className="justify-between">
-          <div className="flex gap-5">
+          <div className="flex gap-2">
             <Avatar
+              className=' shrink-0'
               showFallback
               radius="full"
               size="md"
+              name={convertIdtoName}
             />
-            <div className="flex flex-col gap-1 items-start justify-center">
-              <h4 className="text-small font-semibold leading-none text-default-600">{title}</h4>
+            <div className="flex flex-col  items-start justify-center">
+              <h4 className="text-small font-semibold leading-none text-default-600 line-clamp-2">{title}</h4>
               <h5 className="text-small tracking-tight text-default-400">@{convertIdtoName}</h5>
             </div>
           </div>
@@ -50,7 +52,7 @@ const PostCard = ({
         <CardBody className="px-3 py-0 text-small text-default-400">
           <p>{content}</p>
         </CardBody>
-        <CardFooter className="gap-4 ">
+        <CardFooter className="gap-2 ">
           <Button isIconOnly variant="light" className={` duration-500 ease-in-out transition-all ${isLiked ? " rotate-[720deg] " : ""}`} radius='full' onPress={() => setIsLiked(!isLiked)}>
             {isLiked ? <AiFillLike className="text-xl text-danger-500" /> : <AiOutlineLike className=' text-default-700 text-xl' />}
           </Button>

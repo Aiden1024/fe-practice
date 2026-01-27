@@ -7,7 +7,7 @@ const SearchInput = () => {
         <Input
       aria-label="Search"
       classNames={{
-        inputWrapper: "bg-default-100",
+        inputWrapper: "bg-default-100 max-w-sm",
         input: "text-sm",
       }}
       endContent={
