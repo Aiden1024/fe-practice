@@ -55,7 +55,7 @@ pnpm --version
 ```
 ## 快速开始
 
-<mark>当你看到这里，你就应该请老（艾）登一杯喜茶了。</mark>
+<mark>当你看到这里，你就应该请老（艾）登一杯喜茶了。😤😤😤</mark>
 
 ```bash
 # 克隆项目
@@ -123,7 +123,7 @@ pnpm dev
 - [ ] 为帖子添加评论功能，调用以下接口获取评论：
       GET /posts/{id}/comments 或 GET /comments?postId={id}
 
-<mark>当你看到这里，你就应该请老（艾）登一份隆江猪脚饭了（要肥肠和四点金）。</mark>
+<mark>当你看到这里，你就应该请老（艾）登一份隆江猪脚饭了（要肥肠和四点金）。😤😤😤</mark>
 
 🖼️ /photos - https://jsonplaceholder.typicode.com/photos
 -------------------------------------------------------
@@ -145,7 +145,7 @@ pnpm dev
 - [ ] 显示该用户发布的所有帖子列表
 - [ ] 点击帖子可展开/查看该帖子的所有评论（调用`/comments?postId={id}`）
 
-<mark>当你看到这里，你就应该给老（艾）登推一些单身妹妹的微信了。</mark>
+<mark>当你看到这里，你就应该给老（艾）登推一些单身妹妹的微信了。😤😤😤</mark>
 
 ✅ /todos - https://jsonplaceholder.typicode.com/todos
 -----------------------------------------------------
