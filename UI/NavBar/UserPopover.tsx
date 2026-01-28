@@ -13,7 +13,7 @@ import {
     User,
 } from "@heroui/react";
 import { Tooltip } from "@heroui/react";
-import { RxPerson, RxCross1  } from "react-icons/rx";
+import { RxPerson, RxCross1 } from "react-icons/rx";
 import { useRouter } from "next/navigation";
 export const UserTwitterCard = () => {
     const router = useRouter();
@@ -31,11 +31,11 @@ export const UserTwitterCard = () => {
                         <h5 className="text-small tracking-tight text-default-500">@username</h5>
                     </div>
                 </div>
-            <Tooltip content="Log Out" placement="top">
-                <Button isIconOnly color="danger" radius="full" variant="light" onPress={handleLogout}>
-                    <RxCross1 className=" text-xl" />
-                </Button>
-            </Tooltip>
+                <Tooltip content="Log Out" placement="top" closeDelay={0} >
+                    <Button isIconOnly color="danger" radius="full" variant="light" onPress={handleLogout}>
+                        <RxCross1 className=" text-xl" />
+                    </Button>
+                </Tooltip>
             </CardHeader>
         </Card>
     );
@@ -47,11 +47,12 @@ const UserPopover = () => {
             <PopoverTrigger>
                 <Avatar
                     color="primary"
+                    className="  bg-primary-300"
                     radius="full"
                     size="sm"
                     showFallback
                     fallback={
-                        <RxPerson size={18}/>
+                        <RxPerson size={18} />
                     }
 
                 />
