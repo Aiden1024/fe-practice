@@ -6,7 +6,7 @@ import clsx from "clsx";
 
 import { siteConfig } from "@/config/site";
 import { fontSans } from "@/config/fonts";
-import { Navbar } from "@/components/navbar";
+import { Navbar } from "@/UI/NavBar/Navbar";
 
 export const metadata: Metadata = {
   title: {

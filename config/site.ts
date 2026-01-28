@@ -5,25 +5,22 @@ export const siteConfig = {
   description: " A practice project for frontend development. ",
   navItems: [
     {
-      label: "Home",
+      label: "Posts",
       href: "/",
     },
     {
-      label: "Docs",
-      href: "/docs",
+      label: "Photos",
+      href: "/photos",
     },
     {
-      label: "Pricing",
-      href: "/pricing",
+      label: "Users",
+      href: "/users",
     },
     {
-      label: "Blog",
-      href: "/blog",
+      label: "Todos",
+      href: "/todos",
     },
-    {
-      label: "About",
-      href: "/about",
-    },
+
   ],
   navMenuItems: [
     {
